@@ -3,25 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { submitLead } from "../../lib/web3forms";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\d{10}$/;
-
-const submitToWeb3Forms = async (payload, accessKey) => {
-  const response = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ ...payload, access_key: accessKey }),
-  });
-  const result = await response.json();
-  if (!result.success) {
-    throw new Error(result.message || "Submission failed");
-  }
-  return result;
-};
 
 export default function ContactSection() {
   const router = useRouter();
@@ -104,22 +89,7 @@ export default function ContactSection() {
     };
 
     try {
-      // Fire both submissions in parallel. We redirect if AT LEAST ONE
-      // succeeds, so a hiccup on one inbox doesn't block the user.
-      const results = await Promise.allSettled([
-        submitToWeb3Forms(
-          payload,
-          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "33a2033f-0e90-449e-b7fb-55c1c9@af6d4"
-        ),
-        submitToWeb3Forms(
-          payload,
-          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY_2 || "30f8c7f4-4835-432e-8020-b9ca08bf5e26"
-        ),
-      ]);
-
-      const atLeastOneSucceeded = results.some(
-        (r) => r.status === "fulfilled"
-      );
+      const atLeastOneSucceeded = await submitLead(payload);
 
       if (atLeastOneSucceeded) {
         setFormData({

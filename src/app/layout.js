@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 
 import { Lato, Roboto_Slab, Amaranth } from "next/font/google";
 import WhatsAppButton from "./components/WhatsAppButton";
+import LeadPopup from "./components/LeadPopup";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <WhatsAppButton />
+        <LeadPopup />
         <Footer />
       </body>
     </html>
