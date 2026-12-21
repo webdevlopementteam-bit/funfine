@@ -6,13 +6,13 @@ import { getSortedBlogs } from "./utils";
 
 
 export const metadata = {
-  title: "BLOG - Fun Fine",
+  title: "BLOGS - Fun Fine",
 
   description:
     "Read the latest blogs, snack industry insights, food trends and updates from Fun Fine.",
 
   keywords: [
-    "Fun Fine Blog",
+    "Fun Fine Blogs",
     "Snack Blog",
     "Namkeen Blog",
     "Potato Chips",
@@ -21,30 +21,30 @@ export const metadata = {
   ],
 
   alternates: {
-    canonical: "/blog",
+    canonical: "/blogs",
   },
 
   openGraph: {
-    title: "Fun Fine Blog",
+    title: "Fun Fine Blogs",
 
     description:
       "Read the latest snack articles and industry insights from Fun Fine.",
 
-    url: "/blog",
+    url: "/blogs",
 
     images: [
       {
         url: "/logo.png",
         width: 1200,
         height: 630,
-        alt: "Fun Fine Blog",
+        alt: "Fun Fine Blogs",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Fun Fine Blog",
+    title: "Fun Fine Blogs",
     description:
       "Latest snack articles, food trends and company updates.",
     images: ["/logo.png"],
@@ -61,8 +61,8 @@ export default function BlogPage() {
   return (
     <>
       <StaticPageHero
-        title="BLOG"
-        breadcrumbLabel = "BLOG"
+        title="BLOGS"
+        breadcrumbLabel = "BLOGS"
         image="/namkeen.jpg"
       />
 

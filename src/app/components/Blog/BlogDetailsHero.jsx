@@ -59,10 +59,10 @@ export default function BlogDetailsHero({ blog }) {
               <ChevronRight size={18} />
 
               <Link
-                href="/blog"
+                href="/blogs"
                 className="hover:text-[#FF6A54] transition"
               >
-                Blog
+                Blogs
               </Link>
 
               <ChevronRight size={18} />

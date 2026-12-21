@@ -1,12 +1,12 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogs } from "../blog/data";
+import { blogs } from "../blogs/data";
 import { CalendarDays, User } from "lucide-react";
 import BlogCard from "@/app/components/Blog/BlogCard";
 import BlogContent from "@/app/components/Blog/BlogContent";
 import BlogDetailsHero from "@/app/components/Blog/BlogDetailsHero";
-import { getSortedBlogs } from "../blog/utils";
+import { getSortedBlogs } from "../blogs/utils";
 import FaqSchema from "@/app/components/FaqSchema";
 import ArticleSchema from "../components/ArticleSchema";
 
@@ -116,7 +116,7 @@ export default async function BlogDetails({ params }) {
                         </h2>
 
                         <Link
-                            href="/blog"
+                            href="/blogs"
                             className="text-[#FF6A54] font-semibold hover:underline"
                         >
                             View All

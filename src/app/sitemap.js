@@ -1,4 +1,4 @@
-import { blogs } from "./blog/data";
+import { blogs } from "./blogs/data";
 import { staticPages } from "./pages-data";
 
 const BASE_URL = "https://www.funfinenamkeenandchips.com";
@@ -35,7 +35,7 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/blog`,
+      url: `${BASE_URL}/blogs`,
       lastModified,
       changeFrequency: "daily",
       priority: 0.9,
