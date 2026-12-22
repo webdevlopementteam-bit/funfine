@@ -1,12 +1,24 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
+import BlogCta from "./BlogCta";
 
-export default function BlogContent({ content }) {
+// A line that is rendered as a normal paragraph (not a heading, list, image, etc.)
+const isParagraph = (line, prevLine) =>
+  !/^(#{2,5} |- |\d+\.\s|\[\] |\[x\] |\?\? |!\[|> )/.test(line) &&
+  !(prevLine && prevLine.startsWith("?? "));
+
+export default function BlogContent({ content, showCta = false }) {
   const lines = content
     .trim()
     .split("\n")
     .filter((line) => line.trim() !== "");
+
+  // The CTA box is shown right after the first paragraph
+  const ctaIndex = showCta
+    ? lines.findIndex((line, i) => isParagraph(line, lines[i - 1]))
+    : -1;
 
   // -----------------------------
   // Inline Parser (Bold + Links)
@@ -271,9 +283,12 @@ export default function BlogContent({ content }) {
         // ----- Normal Paragraph -----
 
         return (
-          <p key={index} className="mb-6 text-lg leading-7 text-gray-700">
-            {parseLine(text)}
-          </p>
+          <Fragment key={index}>
+            <p className="mb-6 text-lg leading-7 text-gray-700">
+              {parseLine(text)}
+            </p>
+            {index === ctaIndex && <BlogCta />}
+          </Fragment>
         );
       })}
     </div>

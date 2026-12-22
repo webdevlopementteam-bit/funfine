@@ -98,7 +98,7 @@ export default async function BlogDetails({ params }) {
                     {/* Content */}
 
                     <div className="mt-10">
-                        <BlogContent content={blog.content} />
+                        <BlogContent content={blog.content} showCta />
                     </div>
 
                 </div>
